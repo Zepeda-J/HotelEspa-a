@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400;500;600;700&family=Emilys+Candy&display=swap');
+/*Importamos fuente y lo llamamos con font-family con el nombre en la url de family*/
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    width: 100vw;
+    overflow-x: auto;
+    background-size: contain;
+}
+
+
+
+header {
+    display: grid;
+    position: fixed;
+    width: 100%;
+    align-items: center;
+}
+.navegador {
+    display: grid;
+    color: white;
+    padding: 10px, 20px;
+    position: relative;
+    background: linear-gradient(180deg, 
+    rgba(20, 45, 76, 1) 0%, 
+    rgba(255, 255, 255, 0) 100%);
+}
+.navegador .div-logo {
+    display: flex;    
+    justify-content: center;
+}
+.navegador .ulnav {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin-left: auto;
+}
+.navegador .ulnav li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+    transition: all ease .4s;
+}
+.navegador .ulnav li a:hover {
+    color: darkorange;
+}
+.logo img {
+    height: 100px;
+    border-radius: 120%;
+}
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 20px;
+    cursor: pointer;
+}
+.menu-toggle div {
+    background-color: white;
+    height: 3px;
+    border-radius: 2px;
+}
+/*Navegador responsivo*/
+@media (max-width: 768px) {
+    .navegador .ulnav {
+        display: none;
+        flex-direction: column;
+        background-color: linear-gradient(180deg, 
+    rgba(20, 45, 76, 1) 0%, 
+    rgba(255, 255, 255, 0) 100%);;
+        position: absolute;
+        top: 125px;
+        left: 0px;
+        width: 100%;
+    }
+
+    .navegador .ulnav.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+}
+
+
+
+/*CCS fondos*/
+.fondo-1{
+  background-image: url(Imagenes/Acapulco.jpg);
+  min-height: 100%;
+}
+
+.fondo-2{
+    background-image: url(Imagenes/acapulco-3605307_1280.jpg);
+    min-height: 100%;
+}
+.fondo-1, .fondo-2{
+    background-position: center center; /* la imagen se centra tanto h como v*/
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/*Texto*/
+.tex-fondo1 {
+    text-align: justify;
+    position: relative;
+    top: 200px;
+    width: 80%;
+    left: 10%;
+    font-family: "Emilys Candy";
+    font-size: 1rem;
+    color: #fff;
+}
+.tex-habitaciones {
+    display: flex;
+    justify-content: center;
+    color: rgb(2, 2, 97);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.promociones {
+    display: grid;
+    justify-content: center;
+    color: rgb(2, 2, 97);
+}
+.promo-titulo {
+    text-align: center;
+    font-size: 3rem;
+}
+.cuadros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.promo {
+    background: white;
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgb(0,0,,0,0.1);
+    max-width: 300px;
+    transition: transform 0.3s;
+    flex-direction: column;
+}
+.promo:hover {
+    transform: translateY(-5px);
+}
+.promo-contenido {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;    
+}
+.promo-contenido h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #444;
+}
+.promo-contenido p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+.promo-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+/* Responsive */
+    @media (max-width: 768px) {
+      .promo {
+        max-width: 90%;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .promo {
+        max-width: 45%;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .promo {
+        max-width: 30%;
+      }
+    }
+
+
+
+
+/*Icono de Whatsapp*/
+.boton-whatsapp {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 20px;
+    background-color: #25d366;
+    border-radius: 60%;
+    text-align: center;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgb(0, 0, 0, 0.3);
+    animation: breathe 2s ease-in-out infinite;
+}
+/*Estilos con animation contorno respirando*/
+@keyframes breathe {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+.icon-whatsapp img {
+   animation: beat 2s ease-in-out infinite;
+}
+/*Estilos de animacion del icono latiendo*/
+@keyframes beat {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+
+/*Galeria de Fotos*/
+.Galeria {
+    display: flex;
+    height: 30rem;
+    gap: 1rem;
+    padding: 0.5%;
+}
+.Galeria > .a {
+    flex: 1;
+    border-radius: 2rem;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    transition: all 8.5 cubic-bezier(.25, .4, .45, 1.4);
+}
+.Galeria > .a:hover {
+    flex: 5;
+}
+
+/* Footer*/
+footer {
+    background-color: #333;
+    color: #fff;
+    padding: 0%;
+    position: relative;
+    width: 100%;
+}
+.footer-1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.seccion-1 {
+    flex: 1;
+    min-width: 250px;
+    margin: 10px;
+    animation: slideIn 1s ease-in-out;
+}
+.redes-sociales {
+    display: flex;
+    justify-content: center;
+}
+.seccion-1 h3 {
+    border-bottom: 2px solid #fff;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.mapa{
+    width: 100%;
+    height: 200px;
+    margin-top: 20px;
+}
